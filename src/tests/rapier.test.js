@@ -16,7 +16,7 @@ export async function run() {
   const stepMs = (performance.now() - s0) / 300;
   const p = body.translation();
 
-  // Kinematic character controller (same path the starter uses)
+  // Kinematic character controller (same path the starter uses): capsule(halfHeight 0.5, radius 0.3) rests with center at y = 0.8
   const controller = world.createCharacterController(0.02);
   controller.enableAutostep(0.5, 0.2, true);
   controller.enableSnapToGround(0.5);
@@ -34,12 +34,13 @@ export async function run() {
   const kp = kBody.translation();
 
   return {
-    ok: Math.abs(p.y - 0.5) < 0.2 && Math.abs(kp.y - 1.3) < 0.25,
+    ok: Math.abs(p.y - 0.5) < 0.2 && Math.abs(kp.y - 0.8) < 0.15 && controller.computedGrounded(),
     initMs: +initMs.toFixed(1),
     stepMs: +stepMs.toFixed(3),
     ballRestY: +p.y.toFixed(3),
     capsuleRestY: +kp.y.toFixed(3),
     lastControllerMoveY: +movedY.toFixed(4),
+    grounded: controller.computedGrounded(),
     rapierVersion: typeof RAPIER.version === 'function' ? RAPIER.version() : null,
   };
 }

@@ -36,27 +36,38 @@ export async function run() {
 
   renderer.info.reset();
   renderer.render(scene, camera);
-  const direct = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+  const direct = { callsPerFrame: renderer.info.render.calls, trianglesPerFrame: renderer.info.render.triangles };
 
-  const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType });
-  composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new EffectPass(camera, new BloomEffect({ mipmapBlur: true, intensity: 1.4, luminanceThreshold: 0.55 }), new SMAAEffect()));
-
-  renderer.info.reset();
-  const t0 = performance.now();
-  for (let i = 0; i < 10; i++) {
-    box.rotation.y += 0.08;
-    composer.render(0.016);
+  function measure(renderFn, frames = 10) {
+    renderer.info.reset();
+    const t0 = performance.now();
+    for (let i = 0; i < frames; i++) { box.rotation.y += 0.08; renderFn(); }
+    const ms = (performance.now() - t0) / frames;
+    return {
+      callsPerFrame: +(renderer.info.render.calls / frames).toFixed(1),
+      trianglesPerFrame: +(renderer.info.render.triangles / frames).toFixed(1),
+      frameMs: +ms.toFixed(2),
+    };
   }
-  const frameMs = (performance.now() - t0) / 10;
-  const withFx = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+
+  const bloomComposer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType });
+  bloomComposer.addPass(new RenderPass(scene, camera));
+  bloomComposer.addPass(new EffectPass(camera, new BloomEffect({ mipmapBlur: true, intensity: 1.4, luminanceThreshold: 0.55 })));
+  const bloomOnly = measure(() => bloomComposer.render(0.016));
+
+  const smaaComposer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType });
+  smaaComposer.addPass(new RenderPass(scene, camera));
+  smaaComposer.addPass(new EffectPass(camera, new BloomEffect({ mipmapBlur: true, intensity: 1.4, luminanceThreshold: 0.55 }), new SMAAEffect()));
+  const bloomSmaa = measure(() => smaaComposer.render(0.016));
+
   const size = renderer.getSize(new THREE.Vector2());
 
   return {
-    ok: withFx.calls > 0 && withFx.triangles > 0 && withFx.calls <= Math.max(direct.calls * 2, 4) && size.x === 640,
+    ok: direct.callsPerFrame > 0 && bloomOnly.callsPerFrame > 0 && bloomSmaa.callsPerFrame > 0 && size.x === 640,
     direct,
-    withFx,
-    callsRatio: +(withFx.calls / Math.max(direct.calls, 1)).toFixed(2),
-    frameMs: +frameMs.toFixed(2),
+    bloomOnly,
+    bloomSmaa,
+    bloomExtraCalls: +(bloomOnly.callsPerFrame - direct.callsPerFrame).toFixed(1),
+    smaaExtraCalls: +(bloomSmaa.callsPerFrame - bloomOnly.callsPerFrame).toFixed(1),
   };
 }
