@@ -1,18 +1,18 @@
 {
-  "when": "2026-12-29T18:43:54.740Z",
+  "when": "2026-12-29T18:45:54.610Z",
   "browser": "Chrome/159.0.8154.58",
   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "tests": {
     "three": {
       "ok": true,
-      "ms": 174,
+      "ms": 249,
       "result": {
         "ok": true,
         "three": "r187",
         "isWebGL2": true,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "frames": 30,
-        "frameMs": 1.43,
+        "frameMs": 0.89,
         "info": {
           "calls": 3,
           "triangles": 26,
@@ -29,7 +29,7 @@
     },
     "postprocessing": {
       "ok": true,
-      "ms": 436,
+      "ms": 785,
       "result": {
         "ok": true,
         "direct": {
@@ -39,12 +39,12 @@
         "bloomOnly": {
           "callsPerFrame": 20,
           "trianglesPerFrame": 1503,
-          "frameMs": 20.19
+          "frameMs": 19.32
         },
         "bloomSmaa": {
           "callsPerFrame": 22,
           "trianglesPerFrame": 1505,
-          "frameMs": 14.55
+          "frameMs": 50.06
         },
         "bloomExtraCalls": 17,
         "smaaExtraCalls": 2
@@ -53,11 +53,11 @@
     },
     "rapier": {
       "ok": true,
-      "ms": 206,
+      "ms": 245,
       "result": {
         "ok": true,
-        "initMs": 59.1,
-        "stepMs": 0.238,
+        "initMs": 80.6,
+        "stepMs": 0.297,
         "ballRestY": 0.5,
         "capsuleRestY": 0.82,
         "lastControllerMoveY": 0,
@@ -68,12 +68,12 @@
     },
     "recast": {
       "ok": true,
-      "ms": 76,
+      "ms": 101,
       "result": {
         "ok": true,
-        "initMs": 40.5,
-        "bakeMs": 19,
-        "queryMs": 2,
+        "initMs": 54.1,
+        "bakeMs": 27.3,
+        "queryMs": 5.9,
         "inputTriangles": 36,
         "pathSuccess": true,
         "pathPoints": 4,
@@ -83,10 +83,10 @@
     },
     "gltf": {
       "ok": true,
-      "ms": 372,
+      "ms": 379,
       "result": {
         "ok": true,
-        "loadMs": 66.7,
+        "loadMs": 69.1,
         "skinnedMeshes": 13,
         "meshes": 13,
         "bones": 17,
@@ -104,7 +104,7 @@
     },
     "meshopt": {
       "ok": true,
-      "ms": 51,
+      "ms": 48,
       "result": {
         "ok": true,
         "simplifierSupported": true,
@@ -112,7 +112,7 @@
         "simplifiedIndices": 7257,
         "ratio": 0.2,
         "error": 0.00189,
-        "simplifyMs": 13.2,
+        "simplifyMs": 10.2,
         "decoderReady": true,
         "encoderRoundtrip": true,
         "encodedBytes": 38428
@@ -121,17 +121,17 @@
     },
     "bvh": {
       "ok": true,
-      "ms": 465,
+      "ms": 426,
       "result": {
         "ok": true,
         "triangles": 17920,
         "rays": 600,
         "hits": 540,
         "hitsBvh": 540,
-        "plainMs": 419,
-        "bvhMs": 5.3,
-        "bvhBuildMs": 14.9,
-        "speedup": 79.06
+        "plainMs": 377,
+        "bvhMs": 4.7,
+        "bvhBuildMs": 13,
+        "speedup": 80.21
       },
       "errors": []
     }
@@ -152,24 +152,24 @@
     "during": {
       "position": {
         "x": 0,
-        "y": 0.835,
-        "z": -4.104
+        "y": 0.847,
+        "z": -4.571
       },
       "speed": 5.2,
       "anim": "Run",
       "calls": 35,
       "triangles": 32082,
-      "fps": 20
+      "fps": 21.7
     },
     "after": {
       "position": {
         "x": 0,
-        "y": 0.836,
-        "z": -5.325
+        "y": 0.849,
+        "z": -6.179
       },
       "anim": "Idle"
     },
-    "moved": 4.1,
+    "moved": 4.57,
     "animations": [
       "Idle",
       "Walk",
