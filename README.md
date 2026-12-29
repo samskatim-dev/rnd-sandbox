@@ -6,6 +6,21 @@
 - **لوحة اختبارات الحزم:** https://samskatim-dev.github.io/rnd-sandbox/tests.html
 - **آخر تقرير:** `tests_report.json` (يُحدَّث تلقائياً مع لقطات في `tests_shots/`)
 
+## 0) نتيجة أول تشغيل كامل (2026-12-29 18:43Z — Chrome 159، SwiftShader بلا GPU)
+
+| الاختبار | النتيجة | الأرقام |
+|---|---|---|
+| three r187 | PASS | WebGL2 ✓، 30 إطار، ~1.4ms/إطار، 3 draw calls/26 مثلث (مشهد تجريبي) |
+| postprocessing 6.39.6 | PASS | مباشر 3 calls/إطار → Bloom(mipmapBlur) 20 calls/إطار (+17) → Bloom+SMAA 22 (+2)؛ ~15–20ms/إطار على SwiftShader |
+| rapier3d-compat 0.21.0 | PASS | init 59ms، step 0.24ms؛ كرة سقطت واستقرت y=0.50؛ KinematicCharacterController بكبسولة استقرت y=0.82 وgrounded=true |
+| recast-navigation 0.44.0 | PASS | init 40.5ms، bake 19ms (36 مثلث دخل)، استعلام 2ms، مسار 4 نقاط بطول 23.62م |
+| gltf + mixer | PASS | تحميل GLB مضغوط Meshopt في 66.7ms: 13 SkinnedMesh، 17 عظمة، 15,992 مثلث، أنيميشن Idle/Walk/Run، العظام تتحرك ✓ |
+| meshopt 1.3.0 | PASS | simplify: 36,288 ← 7,257 مؤشر (نسبة 0.20) بخطأ 0.00189 في 13ms؛ encoder/decoder roundtrip ✓ |
+| three-mesh-bvh 0.10.1 | PASS | 600 شعاع: 419ms بدون BVH ← 5.3ms معه (≈79× أسرع)، بناء الـBVH 15ms |
+| Starter (844×390) | PASS | الشخصية GLB تحمّل؛ W شغّل Run وقطع 4.1م/1.2ث ثم رجعت Idle؛ 35–37 draw call، ~32k مثلث، 20–27 fps على SwiftShader (قياس نسبي بلا GPU — ليس رقم هاتف) |
+
+**الخلاصة: 7/7 اختبارات + الـStarter نجحت كلها.** (قبل التصحيح الأولي: 3 اختبارات فشلت بسبب شروط اختبار خاطئة عندنا لا بسبب المكتبات — صححناها؛ انظر سجل الـcommits.)
+
 ## 1) الحزمة المثبّتة (pinned)
 
 | الحاجة | المكتبة | الإصدار |
@@ -28,7 +43,7 @@
 | الاختبار | ماذا يثبت |
 |---|---|
 | `three` | WebGL2 renderer، ظلال PCF، 30 إطار، `renderer.info` (draw calls + مثلثات)، استيراد GLTFLoader و MeshoptDecoder |
-| `postprocessing` | EffectComposer + RenderPass + Bloom + SMAA، مقارنة draw calls قبل/بعد، زمن الإطار |
+| `postprocessing` | EffectComposer + RenderPass + Bloom + SMAA، مقارنة draw calls قبل/بعد لكل إطار، زمن الإطار |
 | `rapier` | `RAPIER.init()` (wasm مضمّن، بلا ملف .wasm خارجي)، كرة تسقط وتستقر على أرض، ثم KinematicCharacterController بكبسولة |
 | `recast` | `generateSoloNavMesh` من هندسة three، زمن الـbake، `NavMeshQuery.computePath` بين نقطتين |
 | `gltf` | تحميل GLB مضغوط بـMeshopt + MeshoptDecoder، SkinnedMesh، AnimationMixer يحرّك العظام |
@@ -81,3 +96,4 @@ npm run build     # dist/ جاهز للـPages (base: './')
 - أرقام FPS على CI (SwiftShader بلا GPU) هي **مقاييس نسبية** فقط، ليست تجربة هاتف.
 - `public/models/character.glb` غير مرفوع (ينزّله الـCI من ريبو harat-syria). الرخصة والإسناد في `CREDITS.md`.
 - `@recast-navigation` يستخدم wasm عبر `@recast-navigation/wasm` (مضمّن في الـbundle عن طريق Vite).
+- تكلفة الـpost-processing الحقيقية: Bloom مضمّف + SMAA ≈ +19 draw call/إطار فوق المشهد؛ على الموبايل يلزم قياس على جهاز حقيقي قبل اعتماده افتراضياً.
