@@ -1,18 +1,18 @@
 {
-  "when": "2026-12-29T18:41:41.805Z",
+  "when": "2026-12-29T18:43:54.740Z",
   "browser": "Chrome/159.0.8154.58",
   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "tests": {
     "three": {
       "ok": true,
-      "ms": 248,
+      "ms": 174,
       "result": {
         "ok": true,
         "three": "r187",
         "isWebGL2": true,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "frames": 30,
-        "frameMs": 2.31,
+        "frameMs": 1.43,
         "info": {
           "calls": 3,
           "triangles": 26,
@@ -25,50 +25,55 @@
           "MeshoptDecoderReady": "object"
         }
       },
-      "errors": [
-        "console: Failed to load resource: the server responded with a status of 404 (File not found)"
-      ]
+      "errors": []
     },
     "postprocessing": {
-      "ok": false,
-      "ms": 319,
+      "ok": true,
+      "ms": 436,
       "result": {
-        "ok": false,
+        "ok": true,
         "direct": {
-          "calls": 3,
-          "triangles": 1486
+          "callsPerFrame": 3,
+          "trianglesPerFrame": 1486
         },
-        "withFx": {
-          "calls": 220,
-          "triangles": 15050
+        "bloomOnly": {
+          "callsPerFrame": 20,
+          "trianglesPerFrame": 1503,
+          "frameMs": 20.19
         },
-        "callsRatio": 73.33,
-        "frameMs": 22.97
+        "bloomSmaa": {
+          "callsPerFrame": 22,
+          "trianglesPerFrame": 1505,
+          "frameMs": 14.55
+        },
+        "bloomExtraCalls": 17,
+        "smaaExtraCalls": 2
       },
       "errors": []
     },
     "rapier": {
-      "ok": false,
-      "ms": 253,
+      "ok": true,
+      "ms": 206,
       "result": {
-        "ok": false,
-        "initMs": 57.1,
-        "stepMs": 0.386,
+        "ok": true,
+        "initMs": 59.1,
+        "stepMs": 0.238,
         "ballRestY": 0.5,
         "capsuleRestY": 0.82,
         "lastControllerMoveY": 0,
+        "grounded": true,
         "rapierVersion": "0.21.0"
       },
       "errors": []
     },
     "recast": {
       "ok": true,
-      "ms": 81,
+      "ms": 76,
       "result": {
         "ok": true,
-        "initMs": 39.1,
-        "bakeMs": 21.9,
-        "queryMs": 3.8,
+        "initMs": 40.5,
+        "bakeMs": 19,
+        "queryMs": 2,
         "inputTriangles": 36,
         "pathSuccess": true,
         "pathPoints": 4,
@@ -78,10 +83,10 @@
     },
     "gltf": {
       "ok": true,
-      "ms": 397,
+      "ms": 372,
       "result": {
         "ok": true,
-        "loadMs": 113.6,
+        "loadMs": 66.7,
         "skinnedMeshes": 13,
         "meshes": 13,
         "bones": 17,
@@ -99,7 +104,7 @@
     },
     "meshopt": {
       "ok": true,
-      "ms": 36,
+      "ms": 51,
       "result": {
         "ok": true,
         "simplifierSupported": true,
@@ -107,7 +112,7 @@
         "simplifiedIndices": 7257,
         "ratio": 0.2,
         "error": 0.00189,
-        "simplifyMs": 8.6,
+        "simplifyMs": 13.2,
         "decoderReady": true,
         "encoderRoundtrip": true,
         "encodedBytes": 38428
@@ -115,23 +120,23 @@
       "errors": []
     },
     "bvh": {
-      "ok": false,
-      "ms": 62,
+      "ok": true,
+      "ms": 465,
       "result": {
-        "ok": false,
+        "ok": true,
         "triangles": 17920,
         "rays": 600,
-        "hits": 0,
-        "hitsBvh": 0,
-        "plainMs": 11.1,
-        "bvhMs": 1.8,
-        "bvhBuildMs": 20.5,
-        "speedup": 6.17
+        "hits": 540,
+        "hitsBvh": 540,
+        "plainMs": 419,
+        "bvhMs": 5.3,
+        "bvhBuildMs": 14.9,
+        "speedup": 79.06
       },
       "errors": []
     }
   },
-  "ok": false,
+  "ok": true,
   "starter": {
     "ok": true,
     "before": {
@@ -146,25 +151,25 @@
     },
     "during": {
       "position": {
-        "x": 0.007,
-        "y": 0.855,
-        "z": -5.227
+        "x": 0,
+        "y": 0.835,
+        "z": -4.104
       },
       "speed": 5.2,
       "anim": "Run",
       "calls": 35,
       "triangles": 32082,
-      "fps": 27
+      "fps": 20
     },
     "after": {
       "position": {
-        "x": 0.007,
-        "y": 0.857,
-        "z": -6.406
+        "x": 0,
+        "y": 0.836,
+        "z": -5.325
       },
       "anim": "Idle"
     },
-    "moved": 5.23,
+    "moved": 4.1,
     "animations": [
       "Idle",
       "Walk",
