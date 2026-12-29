@@ -1,0 +1,175 @@
+{
+  "when": "2026-12-29T18:41:41.805Z",
+  "browser": "Chrome/159.0.8154.58",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "tests": {
+    "three": {
+      "ok": true,
+      "ms": 248,
+      "result": {
+        "ok": true,
+        "three": "r187",
+        "isWebGL2": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": 30,
+        "frameMs": 2.31,
+        "info": {
+          "calls": 3,
+          "triangles": 26,
+          "geometries": 2,
+          "textures": 3
+        },
+        "imports": {
+          "GLTFLoader": "function",
+          "MeshoptDecoder": "object",
+          "MeshoptDecoderReady": "object"
+        }
+      },
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 404 (File not found)"
+      ]
+    },
+    "postprocessing": {
+      "ok": false,
+      "ms": 319,
+      "result": {
+        "ok": false,
+        "direct": {
+          "calls": 3,
+          "triangles": 1486
+        },
+        "withFx": {
+          "calls": 220,
+          "triangles": 15050
+        },
+        "callsRatio": 73.33,
+        "frameMs": 22.97
+      },
+      "errors": []
+    },
+    "rapier": {
+      "ok": false,
+      "ms": 253,
+      "result": {
+        "ok": false,
+        "initMs": 57.1,
+        "stepMs": 0.386,
+        "ballRestY": 0.5,
+        "capsuleRestY": 0.82,
+        "lastControllerMoveY": 0,
+        "rapierVersion": "0.21.0"
+      },
+      "errors": []
+    },
+    "recast": {
+      "ok": true,
+      "ms": 81,
+      "result": {
+        "ok": true,
+        "initMs": 39.1,
+        "bakeMs": 21.9,
+        "queryMs": 3.8,
+        "inputTriangles": 36,
+        "pathSuccess": true,
+        "pathPoints": 4,
+        "pathLength": 23.62
+      },
+      "errors": []
+    },
+    "gltf": {
+      "ok": true,
+      "ms": 397,
+      "result": {
+        "ok": true,
+        "loadMs": 113.6,
+        "skinnedMeshes": 13,
+        "meshes": 13,
+        "bones": 17,
+        "triangles": 15992,
+        "animations": [
+          "Idle (4.00s)",
+          "Walk (1.10s)",
+          "Run (0.70s)"
+        ],
+        "boneMoved": true,
+        "height": 1.79,
+        "calls": 13
+      },
+      "errors": []
+    },
+    "meshopt": {
+      "ok": true,
+      "ms": 36,
+      "result": {
+        "ok": true,
+        "simplifierSupported": true,
+        "originalIndices": 36288,
+        "simplifiedIndices": 7257,
+        "ratio": 0.2,
+        "error": 0.00189,
+        "simplifyMs": 8.6,
+        "decoderReady": true,
+        "encoderRoundtrip": true,
+        "encodedBytes": 38428
+      },
+      "errors": []
+    },
+    "bvh": {
+      "ok": false,
+      "ms": 62,
+      "result": {
+        "ok": false,
+        "triangles": 17920,
+        "rays": 600,
+        "hits": 0,
+        "hitsBvh": 0,
+        "plainMs": 11.1,
+        "bvhMs": 1.8,
+        "bvhBuildMs": 20.5,
+        "speedup": 6.17
+      },
+      "errors": []
+    }
+  },
+  "ok": false,
+  "starter": {
+    "ok": true,
+    "before": {
+      "position": {
+        "x": 0,
+        "y": 0.87,
+        "z": 0
+      },
+      "anim": "Idle",
+      "calls": 37,
+      "triangles": 32106
+    },
+    "during": {
+      "position": {
+        "x": 0.007,
+        "y": 0.855,
+        "z": -5.227
+      },
+      "speed": 5.2,
+      "anim": "Run",
+      "calls": 35,
+      "triangles": 32082,
+      "fps": 27
+    },
+    "after": {
+      "position": {
+        "x": 0.007,
+        "y": 0.857,
+        "z": -6.406
+      },
+      "anim": "Idle"
+    },
+    "moved": 5.23,
+    "animations": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "errors": []
+  }
+}
